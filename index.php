@@ -1,7 +1,7 @@
 <?php
-echo "Hello world";
-echo "ITCS330";
-echo "Test";
-echo "This is a change from the website";
-echo "This is a change from my PC";
+echo "Hello world <br>";
+echo "ITCS330 <br>";
+echo "Test <br>";
+echo "This is a change from the website <br>";
+echo "This is a change from my PC <br>";
 ?>
