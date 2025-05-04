@@ -1,5 +1,6 @@
 <?php
 echo "Hello world <br>";
+echo "Hello world <br>";
 echo "ITCS330 <br>";
 echo "Test <br>";
 echo "This is a change from the website <br>";
