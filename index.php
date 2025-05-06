@@ -3,7 +3,6 @@
 echo "Hello world <br>";
 
 echo "Hala madrid  <br>";
-
 echo "Hello world <br>";
 echo "Hello world <br>";
 echo "ITCS330 <br>";
