@@ -1,7 +1,7 @@
 <?php
 try {
     require('connection.php');
- 
+           
     if (isset($_GET['q'])) {
         $cpr = $_GET['q'];
  
