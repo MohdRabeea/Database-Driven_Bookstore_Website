@@ -1,0 +1,52 @@
+1.
+ISPN:
+Author:
+title:
+description:
+2.
+ISPN:
+Author:
+title:
+description:
+3.
+ISPN:
+Author:
+title:
+description:
+4.
+ISPN:
+Author:
+title:
+description:
+5.
+ISPN:
+Author:
+title:
+description:
+
+
+
+
+
+
+    <h1>Welcome to the Online Book Store</h1>
+    <div class="book-list">
+        <div class="book">
+            <img src="https://via.placeholder.com/160x250" alt="Book 1">
+            <h3>Book Title 1</h3>
+            <p>Author: Author 1</p>
+            <p>Price: $10.00</p>
+        </div>
+        <div class="book">
+            <img src="https://via.placeholder.com/160x250" alt="Book 2">
+            <h3>Book Title 2</h3>
+            <p>Author: Author 2</p>
+            <p>Price: $15.00</p>
+        </div>
+        <div class="book">
+            <img src="https://via.placeholder.com/160x250" alt="Book 3">
+            <h3>Book Title 3</h3>
+            <p>Author: Author 3</p>
+            <p>Price: $20.00</p>
+        </div>
+    </div>
