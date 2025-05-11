@@ -1,8 +1,5 @@
 <?php
-//session_start();
-//if (!isset($_SESSION['ActiveUser']))
-//    header("Location: login.php");
-//else{
+    //require("CheckUserLoggedIn.php");
     try{
     require("DB_Connection.php");
     $sql = "select * from Books";
@@ -13,11 +10,10 @@
     echo "Error occured!";
     die($ex->getMessage());
     }
-//}
 ?>
 <html>
-<body>
-  <table align='center' width='500'>
+<body> 
+  <table align='center' width='600'>
     <caption><a href='viewcart.php'>View Cart</caption>
   <?php
   while($details=$Books->fetch(PDO::FETCH_ASSOC)){
@@ -25,7 +21,7 @@
    ?>
     <tr>
       <td>
-        <img src='<?php echo $Image;?>' width='100' height='100' />
+        <img src='<?php echo $Image;?>' width='100' height='125' />
       </td>
       <td>
         Book Title: <?php echo $Title;?> <br />
