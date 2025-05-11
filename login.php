@@ -18,4 +18,7 @@
         <input type="submit" value="Login" name="login">
     </form>
 </body>
+<?php
+include("Includes/footer.php");
+?>
 </html>
