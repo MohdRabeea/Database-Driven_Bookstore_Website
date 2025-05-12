@@ -16,8 +16,11 @@
         <!-- Styling needed here -->
     </head>
 <body> 
+    <?php
+    include("Includes/header.php");
+    ?>
   <table align='center' width='600'>
-    <caption><a href='viewcart.php'>View Cart</caption>
+    <!--<caption><a href='viewcart.php'>View Cart</caption> -->
   <?php
   while($details=$Books->fetch(PDO::FETCH_ASSOC)){
     extract($details);
