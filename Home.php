@@ -48,6 +48,7 @@
                   echo "<option>$i</option>\n";
                ?>
             </select><br />
+            in Stock: <?php echo $Quantity?>
         </form>
             <input type='submit' value='Add to Cart' />
           </form>
