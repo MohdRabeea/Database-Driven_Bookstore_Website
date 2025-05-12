@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,6 +85,7 @@
       <input id="submit" type="submit" value="Login" />
     </form>
   </div>
+  <p style="text-align:center">Don't have an account? <a href="UserSignUp.php">Sign up</a></p>
 </body>
 <?php include("Includes/footer.php"); ?>
 </html>
