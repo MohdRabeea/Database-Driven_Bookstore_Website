@@ -85,7 +85,7 @@ session_start();
         if (isset($_POST['login'])){
             $uname =  trim($_POST['username']);  //htmlspecialchar ???
             $pass = trim($_POST['password']); 
-            if (trim($uname)=="" || trim($pass)=="")
+            if ($uname=="" || $pass=="")
                 echo "<p style='color:red'>Missing field! <p>";
             else{
                 try{
