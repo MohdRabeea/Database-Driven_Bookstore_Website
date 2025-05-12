@@ -17,7 +17,7 @@ session_start();
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 100vh;
+      height: 80vh;
       font-size: 1.2rem;
     }
 
@@ -70,7 +70,7 @@ session_start();
 </head>
 <body>
   <div class="container">
-    <form action="index.php" method="post">
+    <form method="post">
       <h2>User Login</h2>
 
       <label for="name">Username:</label>
@@ -78,14 +78,24 @@ session_start();
 
       <label for="pass">Password:</label>
       <input type="password" name="password" id="pass" required />
-
-      <label for="confirm">Confirm Password:</label>
-      <input type="password" name="Confirm_password" id="confirm" required />
-
-      <input id="submit" type="submit" value="Login" />
+      <input id="submit" type="submit" name="login"value="Login" />
     </form>
   </div>
-  <p style="text-align:center">Don't have an account? <a href="UserSignUp.php">Sign up</a></p>
+    <?php
+        if (isset($_POST['login'])){
+            $uname =  trim($_POST['username']);  //htmlspecialchar ???
+            $pass = trim($_POST['password']); 
+            if (trim($uname)=="" || trim($pass)=="")
+                echo "<p style='color:red'>Missing field! <p>";
+            else{
+                try{
+                    require("DB_Connetion.php");
+                    
+                }
+            }
+        }
+    ?>
+  <p style="text-align:center;font-size:18px;">Don't have an account? <a href="UserSignUp.php">Sign up</a></p>
 </body>
 <?php include("Includes/footer.php"); ?>
 </html>
