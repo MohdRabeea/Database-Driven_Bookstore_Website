@@ -12,6 +12,9 @@
     }
 ?>
 <html>
+    <head>
+        <!-- Styling needed here -->
+    </head>
 <body> 
   <table align='center' width='600'>
     <caption><a href='viewcart.php'>View Cart</caption>
@@ -24,8 +27,9 @@
         <img src='<?php echo $Image;?>' width='100' height='125' />
       </td>
       <td>
-        Book Title: <?php echo $Title;?> <br />
-        Book Price: BD <?php echo $Price;?>
+        Title: <?php echo $Title;?> <br />
+        Price: BD <?php echo $Price;?> <br>
+        Description: <?php echo $Description?>
       </td>
       <td>
         <?php
