@@ -1,5 +1,5 @@
 <?php
-session_start();
+//session_start();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -92,6 +92,9 @@ session_start();
                     require("DB_Connetion.php");
                     
                 }
+                catch (PDOException $ex){
+                    die($ex->getMessage());
+                } 
             }
         }
     ?>

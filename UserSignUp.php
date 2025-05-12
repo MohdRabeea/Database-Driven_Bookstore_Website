@@ -107,6 +107,9 @@
                 }      
             }
         }
+        ?>
+        <p style="text-align:center;font-size:18px;">Go back to <a href="UserLogin.php">Login</a></p>;
+    <?php    
     include("Includes/footer.php");
     ?>
 </body>
