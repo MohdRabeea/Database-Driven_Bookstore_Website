@@ -1,5 +1,5 @@
 <?php
-//require("CheckAdminLoggedIn.php");
+//require("Admin/CheckAdminLoggedIn.php");
 try{
     require("DB_Connection.php");
     

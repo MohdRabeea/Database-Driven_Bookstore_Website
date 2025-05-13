@@ -108,7 +108,7 @@
             }
         }
         ?>
-        <p style="text-align:center;font-size:18px;">Go back to <a href="AdminLogin.php">Admin Login</a></p>;
+        <p style="text-align:center;font-size:18px;">Go back to <a href="Admin/AdminLogin.php">Admin Login</a></p>;
     <?php    
     include("footer.php");
     ?>

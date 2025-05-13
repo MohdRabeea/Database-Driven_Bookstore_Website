@@ -1,5 +1,5 @@
 <?php
-    require("CheckUserLoggedIn.php");
+    require("User/CheckUserLoggedIn.php");
     try{
     require("DB_Connection.php");
     $sql = "select * from Books";
@@ -36,9 +36,9 @@
     </head>
 <body> 
   <header>
-        <a href="Home.php">Home</a>
-        <a href="UserCart.php">View Cart</a>
-        <a href="UserLogout.php">Logout</a>
+        <a href="User/Home.php">Home</a>
+        <a href="User/UserCart.php">View Cart</a>
+        <a href="User/UserLogout.php">Logout</a>
         <!-- Admin login maybe? -->
   </header>
   <table align='center' width='600'>
@@ -61,7 +61,7 @@
           echo "<h3 style='color:red'>Out of Stock</h3>";
         else {
          ?>
-          <form method='post' action='addtocart.php'>
+          <form method='post' action='User/addtocart.php'>
             Quantity:
             <select name='qty'>
               <?php
