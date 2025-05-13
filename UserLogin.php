@@ -92,7 +92,8 @@ if (isset($_SESSION['ActiveUser']))
             else{
                 try{
                     require("DB_Connetion.php");
-                    
+              
+                    $sql = "select * from users where "
                 }
                 catch (PDOException $ex){
                     die($ex->getMessage());

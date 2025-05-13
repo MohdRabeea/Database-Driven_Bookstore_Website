@@ -2,8 +2,28 @@
 //require("CheckAdminLoggedIn.php");
 try{
     require("DB_Connection.php");
+    
+    if (isset($_POST['approve'])){
+    $uname = $_POST['username'];
+    $sql = "select * from pendingusers where username = '$uname'";
+    $user = $db->query($sql);
+    $userInfo = $user->fetch(PDO::FETCH_ASSOC);
+    $hashedpass = $userInfo['Password'];
+
+    $sql = "INSERT INTO Users(Username,Password) VALUES('$uname','$hashedpass')";
+    $db->exec($sql);
+
+    $sql = "DELETE FROM pendingusers where username ='$uname'";
+    $db->exec($sql);
+    }
+    else if (isset($_POST['deny'])){
+    $uname = $_POST['username'];
+    $sql = "DELETE FROM pendingusers where username ='$uname'";
+    $db->exec($sql);
+    }
     $sql = "select * from pendingusers";
     $pendingUsers = $db->query($sql);
+    $db=null;
 }
 catch (PDOException $ex){
     die($ex->getMessage());
@@ -52,18 +72,20 @@ catch (PDOException $ex){
   <?php
   while($Userinfo=$pendingUsers->fetch(PDO::FETCH_ASSOC)){
     extract($Userinfo);
-   ?>
-    <tr>
-        <td><?php echo $Userinfo['Username']?></td>
-        <td><form method="post">
+      //if (!isset($_POST['approve']) && !isset($_POST['deny'])){
+      ?>
+        <tr>
+            <td><?php echo $Userinfo['Username']?></td>
+            <td><form method="post">
             <input type="hidden" name="username" value="<?php echo $Userinfo['Username']?>">
             <input type="submit" name="approve" value="Approve">
             <input type="submit" name="deny" value="Deny">
         </form></td>
-    </tr>
-        <?php
+        </tr>
+    <?php
+     // }
       }
-        ?>
+    ?>
       </td>
     </tr>
   </table>
