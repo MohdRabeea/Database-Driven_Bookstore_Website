@@ -83,7 +83,7 @@
     <?php
     $pattern = "/^(?=.*[0-9])(?=.*[_#@%\*\-!])[A-Z][A-Za-z0-9_#@%\*\-!]{7,24}$/";
      if (isset($_POST['signup'])){
-            $uname =  trim($_POST['username']);  //htmlspecialchar ???
+            $uname =  trim($_POST['username']);  //htmlspecialchar ??? i dont think we need it
             $pass = trim($_POST['password']); 
             $Cpass = trim($_POST['Confirm_password']);
             if ($uname=="" || $pass=="" || $Cpass=="")
@@ -91,7 +91,7 @@
             else if ($pass != $Cpass)
                  echo "<p style='color:red;text-align:center;font-size:18px;'>Passwords doesn't match! </p>";
             else if (!preg_match($pattern,$pass))
-                echo "<p style='color:red;text-align:center;font-size:18px;'>Weak Password: password should be at least 8 characters, must start with a capital letter, contains at least 1 digit, and 1 special character (_#@%\*\-!). </p>";
+                echo "<p style='color:red;text-align:center;font-size:18px;'>Weak Password: password should be at least 8 characters, must start with a capital letter, contains at least 1 digit, and 1 special character (_#@%*-!). </p>";
             else{
                 try{
                 require("DB_Connection.php");
@@ -110,7 +110,7 @@
         ?>
         <p style="text-align:center;font-size:18px;">Go back to <a href="UserLogin.php">Login</a></p>;
     <?php    
-    include("Includes/footer.php");
+    include("footer.php");
     ?>
 </body>
 </html>

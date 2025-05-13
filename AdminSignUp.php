@@ -110,7 +110,7 @@
         ?>
         <p style="text-align:center;font-size:18px;">Go back to <a href="AdminLogin.php">Admin Login</a></p>;
     <?php    
-    include("Includes/footer.php");
+    include("footer.php");
     ?>
 </body>
 </html>

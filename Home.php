@@ -83,7 +83,7 @@
      ?>
   </table>
   <?php
-  include("Includes/footer.php");
+  include("footer.php");
   ?>
 </body>
 </html>
