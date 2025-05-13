@@ -32,17 +32,16 @@
           a:hover{
               background-color:dimgray;
           }
-</style>
+        </style>
     </head>
 <body> 
   <header>
         <a href="Home.php">Home</a>
-        <a href="UserCart.php.php">View Cart</a>
+        <a href="UserCart.php">View Cart</a>
         <a href="logout.php">Logout</a>
         <!-- Admin login maybe? -->
   </header>
   <table align='center' width='600'>
-    <!--<caption><a href='viewcart.php'>View Cart</caption> -->
   <?php
   while($details=$Books->fetch(PDO::FETCH_ASSOC)){
     extract($details);
