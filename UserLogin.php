@@ -113,7 +113,7 @@ if (isset($_SESSION['ActiveUser']))
         }
     ?>
   <p style="text-align:center;font-size:18px;">Don't have an account? <a href="UserSignUp.php">Sign up</a></p>
-  <p style="text-align:center;font-size:18px;">An admin? <a href="Admin/AdminLogin.php">Admin Login</a></p>;
+  <p style="text-align:center;font-size:18px;">An admin? <a href="AdminLogin.php">Admin Login</a></p>;
 </body>
 <?php include("footer.php"); ?>
 </html>
