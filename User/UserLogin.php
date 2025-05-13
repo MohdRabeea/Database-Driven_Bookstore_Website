@@ -102,7 +102,7 @@ if (isset($_SESSION['ActiveUser']))
                   $CorrectHashedPass = $UserInfo['Password'];
                   if(password_verify($pass,$CorrectHashedPass)){
                     $_SESSION['ActiveUser'] = $uname;
-                    header("Location: User/Home.php");
+                    header("Location: Home.php");
                   }
                   else
                     echo "<p style='color:red;text-align:center;font-size:18px;'>Invalid password! <p>";
@@ -112,7 +112,7 @@ if (isset($_SESSION['ActiveUser']))
             }
         }
     ?>
-  <p style="text-align:center;font-size:18px;">Don't have an account? <a href="User/UserSignUp.php">Sign up</a></p>
+  <p style="text-align:center;font-size:18px;">Don't have an account? <a href="UserSignUp.php">Sign up</a></p>
   <p style="text-align:center;font-size:18px;">An admin? <a href="Admin/AdminLogin.php">Admin Login</a></p>;
 </body>
 <?php include("footer.php"); ?>

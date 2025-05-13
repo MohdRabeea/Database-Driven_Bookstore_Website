@@ -1,7 +1,7 @@
 <?php
 session_start();
     if (!isset($_SESSION['ActiveUser'])){
-        header("Location: User/UserLogin.php");
+        header("Location: UserLogin.php");
         exit();
     }
 ?>            

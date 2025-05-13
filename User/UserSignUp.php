@@ -124,7 +124,7 @@ if (isset($_POST['signup'])) {
 }
 ?>
 
-        <p style="text-align:center;font-size:18px;">Go back to <a href="User/UserLogin.php">Login</a></p>;
+        <p style="text-align:center;font-size:18px;">Go back to <a href="UserLogin.php">Login</a></p>;
     <?php    
     include("footer.php");
     ?>
