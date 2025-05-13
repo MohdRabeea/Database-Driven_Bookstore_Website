@@ -28,7 +28,7 @@
 
     h2 {
       font-family: "Comic Sans MS", cursive, sans-serif;
-      background-color: rgb(219, 109, 109);
+      background-color: rgb(85, 151, 237);
       color: white;
       padding: 10px;
       text-align: center;
@@ -72,7 +72,7 @@
 
       <label for="name">Username:</label>
       <input type="text" name="username" id="name" required autocomplete="off"/>
-
+        <!-- Email needed here-->
       <label for="pass">Password:</label>
       <input type="password" name="password" id="pass" required />
         <label for="C_pass">Confirm Password:</label>

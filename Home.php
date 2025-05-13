@@ -16,12 +16,31 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Home</title>
-        <!-- Styling needed here -->
+        <style> 
+          header{
+            margin:0;
+            display:flex;
+            flex-direction:row;
+            justify-content:space-around;
+            background-color:grey;
+          }
+          a {
+              text-decoration:none;
+              color:white;
+              font-size:20px;
+          }
+          a:hover{
+              background-color:dimgray;
+          }
+</style>
     </head>
 <body> 
-    <?php
-    include("Includes/header.php");
-    ?>
+  <header>
+        <a href="Home.php">Home</a>
+        <a href="UserCart.php.php">View Cart</a>
+        <a href="logout.php">Logout</a>
+        <!-- Admin login maybe? -->
+  </header>
   <table align='center' width='600'>
     <!--<caption><a href='viewcart.php'>View Cart</caption> -->
   <?php

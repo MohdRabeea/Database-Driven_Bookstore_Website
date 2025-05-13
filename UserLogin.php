@@ -1,5 +1,7 @@
 <?php
-//session_start();
+session_start();
+if (isset($_SESSION['ActiveUser']))
+  session_unset();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -8,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>UserLogin</title>
   <style>
-    body {
+    body { 
       margin: 0;
       padding: 0;
     }
@@ -17,7 +19,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 80vh;
+      height: 70vh;
       font-size: 1.2rem;
     }
 
@@ -31,7 +33,7 @@
 
     h2 {
       font-family: "Comic Sans MS", cursive, sans-serif;
-      background-color: rgb(219, 109, 109);
+      background-color: rgb(85, 151, 237);
       color: white;
       padding: 10px;
       text-align: center;
@@ -74,7 +76,7 @@
       <h2>User Login</h2>
 
       <label for="name">Username:</label>
-      <input type="text" name="username" id="name" required />
+      <input type="text" name="username" id="name" required autocomplete="off"/>
 
       <label for="pass">Password:</label>
       <input type="password" name="password" id="pass" required />
@@ -99,6 +101,7 @@
         }
     ?>
   <p style="text-align:center;font-size:18px;">Don't have an account? <a href="UserSignUp.php">Sign up</a></p>
+  <p style="text-align:center;font-size:18px;">An admin? <a href="AdminLogin.php">Admin Login</a></p>;
 </body>
 <?php include("Includes/footer.php"); ?>
 </html>
