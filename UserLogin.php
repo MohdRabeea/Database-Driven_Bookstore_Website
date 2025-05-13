@@ -88,16 +88,27 @@ if (isset($_SESSION['ActiveUser']))
             $uname =  trim($_POST['username']);  //htmlspecialchar ??? I dont think we need it
             $pass = trim($_POST['password']); 
             if ($uname=="" || $pass=="")
-                echo "<p style='color:red'>Missing field! <p>";
+                echo "<p style='color:red;text-align:center;font-size:18px;'>Missing field! <p>";
             else{
                 try{
-                    require("DB_Connetion.php");
-              
-                    $sql = "select * from users where "
+                    require("DB_Connection.php");
+                    $sql = "select * from users where Username = '$uname'";
+                    $rs = $db->query($sql);
                 }
                 catch (PDOException $ex){
                     die($ex->getMessage());
+                }
+                if ($UserInfo = $rs->fetch(PDO::FETCH_ASSOC)){
+                  $CorrectHashedPass = $UserInfo['Password'];
+                  if(password_verify($pass,$CorrectHashedPass)){
+                    $_SESSION['ActiveUser'] = $uname;
+                    header("Location: Home.php");
+                  }
+                  else
+                    echo "<p style='color:red;text-align:center;font-size:18px;'>Invalid password! <p>";
                 } 
+              else
+                echo "<p style='color:red;text-align:center;font-size:18px;'>Invalid username or password! <p>";
             }
         }
     ?>

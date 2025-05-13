@@ -1,5 +1,5 @@
 <?php
-    //require("CheckUserLoggedIn.php");
+    require("CheckUserLoggedIn.php");
     try{
     require("DB_Connection.php");
     $sql = "select * from Books";
@@ -38,7 +38,7 @@
   <header>
         <a href="Home.php">Home</a>
         <a href="UserCart.php">View Cart</a>
-        <a href="logout.php">Logout</a>
+        <a href="UserLogout.php">Logout</a>
         <!-- Admin login maybe? -->
   </header>
   <table align='center' width='600'>
