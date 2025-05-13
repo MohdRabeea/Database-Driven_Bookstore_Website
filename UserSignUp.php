@@ -91,7 +91,7 @@
             else if ($pass != $Cpass)
                  echo "<p style='color:red;text-align:center;font-size:18px;'>Passwords doesn't match! </p>";
             else if (!preg_match($pattern,$pass))
-                echo "<p style='color:red;text-align:center;font-size:18px;'>Weak Password</p>";
+                echo "<p style='color:red;text-align:center;font-size:18px;'>Weak Password: password should be at least 8 characters, must start with a capital letter, contains at least 1 digit, and 1 special character (_#@%\*\-!). </p>";
             else{
                 try{
                 require("DB_Connection.php");

@@ -22,7 +22,7 @@
             display:flex;
             flex-direction:row;
             justify-content:space-around;
-            background-color:grey;
+            background-color:rgb(85, 151, 237);
           }
           a {
               text-decoration:none;
@@ -30,7 +30,7 @@
               font-size:20px;
           }
           a:hover{
-              background-color:dimgray;
+              background-color:rgb(38, 84, 143);
           }
         </style>
     </head>
