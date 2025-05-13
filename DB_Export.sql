@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 11, 2025 at 11:01 PM
+-- Generation Time: May 13, 2025 at 07:30 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -24,7 +24,18 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Table structure for table `Books`
+-- Table structure for table `admins`
+--
+
+CREATE TABLE `admins` (
+  `Username` varchar(30) NOT NULL,
+  `Password` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `books`
 --
 
 CREATE TABLE `books` (
@@ -38,10 +49,10 @@ CREATE TABLE `books` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `Books`
+-- Dumping data for table `books`
 --
 
-INSERT INTO `Books` (`ISPN`, `Title`, `Author`, `Description`, `Image`, `Price`, `Quantity`) VALUES
+INSERT INTO `books` (`ISPN`, `Title`, `Author`, `Description`, `Image`, `Price`, `Quantity`) VALUES
 (9780063157170, 'Messi vs Ronaldo: One Rivalry, Two GOATs', 'Jonathan Clegg, Joshua Robinson', 'A dual biography exploring the legendary careers of football’s greatest modern rivalry — Lionel Messi and Cristiano Ronaldo.', 'img\\7 Messi vs Ronaldo One Rivalry Two GOATs.jpg', 1.9, 1),
 (9780073523323, 'Database System Concepts', 'Abraham Silberschatz, Henry Korth, S. Sudarshan', 'Popular textbook for learning database fundamentals including relational models and SQL.', 'img\\5 Database System Concepts.jpg', 15.9, 2),
 (9780131103627, 'The C Programming Language', 'Brian W. Kernighan, Dennis M. Ritchie', 'Classic reference book for learning C programming, written by the language’s creators.', 'img\\1 The C Programming Language.jpg', 5, 10),
@@ -50,14 +61,36 @@ INSERT INTO `Books` (`ISPN`, `Title`, `Author`, `Description`, `Image`, `Price`,
 (9780439139601, 'Harry Potter and the Goblet of Fire', 'J.K. Rowling', 'Harry faces new magical challenges in the Triwizard Tournament at Hogwarts.', 'img\\4 Harry Potter and the Goblet of Fire.jpg', 12.2, 5),
 (9780596009205, 'Head First Java', 'Kathy Sierra, Bert Bates', 'A visually rich guide to Java programming with engaging exercises and real-world examples.', 'img\\3 Head First Java.jpg', 7.2, 3);
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pendingusers`
+--
+
+CREATE TABLE `pendingusers` (
+  `Username` varchar(30) NOT NULL,
+  `Password` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `Username` varchar(30) NOT NULL,
+  `Password` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 --
 -- Indexes for dumped tables
 --
 
 --
--- Indexes for table `Books`
+-- Indexes for table `books`
 --
-ALTER TABLE `Books`
+ALTER TABLE `books`
   ADD PRIMARY KEY (`ISPN`);
 COMMIT;
 
