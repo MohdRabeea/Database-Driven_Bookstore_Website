@@ -83,30 +83,41 @@
     <?php
     $pattern = "/^(?=.*[0-9])(?=.*[_#@%\*\-!])[A-Z][A-Za-z0-9_#@%\*\-!]{7,24}$/";
      if (isset($_POST['signup'])){
-            $uname =  trim($_POST['username']);  //htmlspecialchar ???
-            $pass = trim($_POST['password']); 
-            $Cpass = trim($_POST['Confirm_password']);
-            if ($uname=="" || $pass=="" || $Cpass=="")
-                echo "<p style='color:red;text-align:center;font-size:18px;'>Missing field! </p>";
-            else if ($pass != $Cpass)
-                 echo "<p style='color:red;text-align:center;font-size:18px;'>Passwords doesn't match! </p>";
-            else if (!preg_match($pattern,$pass)) //max?
-                echo "<p style='color:red;text-align:center;font-size:18px;'>Weak Password: password should be at least 8 characters, must start with a capital letter, contains at least 1 digit, and 1 special character (_#@%\*\-!). </p>";
-            else{
-                try{
-                require("DB_Connection.php");
-                $hashedpass = password_hash($pass,PASSWORD_DEFAULT);
-                $sql = "insert into Admins(Username,Password)
-                        values('$uname','$hashedpass')";
-                $db ->exec($sql);
-                $db = null;  
-                echo "<p style='color:green;text-align:center;font-size:18px;'>Account created successfully!</p>";
-                }
-                catch (PDOException $ex){
-                    die($ex->getMessage());
-                }      
-            }
+      $uname =  trim($_POST['username']);
+      $pass = trim($_POST['password']); 
+      $Cpass = trim($_POST['Confirm_password']);
+      if ($uname=="" || $pass=="" || $Cpass=="")
+          echo "<p style='color:red;text-align:center;font-size:18px;'>Missing field! </p>";
+      else if ($pass != $Cpass)
+            echo "<p style='color:red;text-align:center;font-size:18px;'>Passwords doesn't match! </p>";
+      else if (!preg_match($pattern,$pass)) //max?
+          echo "<p style='color:red;text-align:center;font-size:18px;'>Weak Password: password should be at least 8 characters, must start with a capital letter, contains at least 1 digit, and 1 special character (_#@%\*\-!). </p>";
+      else{
+          try{
+          require("DB_Connection.php");
+          $hashedpass = password_hash($pass,PASSWORD_DEFAULT);
+          $sql = "SELECT * FROM admins WHERE username = :un";
+          $stmt = $db->prepare($sql);
+          $stmt ->bindValue(':un',$uname);
+          $stmt ->execute();
+          if ($stmt->rowCount() == 0) {
+          $sql = "INSERT INTO admins (Username, Password) VALUES (:un, :pw)";
+          $stmt = $db->prepare($sql);
+          $stmt->bindValue(':un', $uname);
+          $stmt->bindValue(':pw', $hashedpass);
+          $stmt->execute();
+            
+          echo "<p style='color:green;text-align:center;font-size:18px;'>Admin Account Created Successfully!</p>";
+        } else {
+          echo "<p style='color:red;text-align:center;font-size:18px;'>Username already taken!</p>";
         }
+          $db = null;  
+          }
+          catch (PDOException $ex){
+              die($ex->getMessage());
+          }      
+      }
+  }
         ?>
         <p style="text-align:center;font-size:18px;">Go back to <a href="AdminLogin.php">Admin Login</a></p>;
     <?php    

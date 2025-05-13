@@ -72,7 +72,7 @@
 
       <label for="name">Username:</label>
       <input type="text" name="username" id="name" required autocomplete="off"/>
-        <!-- Email needed here-->
+        <!-- Email maybe needed here-->
       <label for="pass">Password:</label>
       <input type="password" name="password" id="pass" required />
         <label for="C_pass">Confirm Password:</label>
