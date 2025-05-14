@@ -1,5 +1,5 @@
 1.
-ISPN: 9780131103627
+ISBN: 9780131103627
 
 title: The C Programming Language
 

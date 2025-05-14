@@ -23,6 +23,9 @@
             flex-direction:row;
             justify-content:space-around;
             background-color:rgb(85, 151, 237);
+            position: fixed;
+            top: 0;
+            width: 100%;
           }
           a {
               text-decoration:none;
@@ -31,6 +34,9 @@
           }
           a:hover{
               background-color:rgb(38, 84, 143);
+          }
+          body{
+            margin-top: 30px;
           }
         </style>
     </head>
@@ -51,7 +57,8 @@
         <img src='<?php echo $Image;?>' width='100' height='125' />
       </td>
       <td>
-        Title: <?php echo $Title;?> <br />
+        Title: <?php echo $Title;?> <br>
+        ISBN: <?php echo $ISBN?> <br>
         Price: BD <?php echo $Price;?> <br>
         Description: <?php echo $Description?>
       </td>

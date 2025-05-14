@@ -24,8 +24,8 @@ try{
     $pendingUsers = $db->query($sql);
      
     if (isset($_POST['delete'])){
-      $ISPN = $_POST['ISPN'];
-      $sql = "DELETE FROM books WHERE ISPN = '$ISPN'";
+      $ISBN = $_POST['ISBN'];
+      $sql = "DELETE FROM books WHERE ISBN = '$ISBN'";
       $db->exec($sql);
     }
     $sql = "select * from books";
@@ -44,6 +44,9 @@ catch (PDOException $ex){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
     <style>
+        body{
+            margin-top: 30px;
+          }
         td{
             text-align:center;
         }
@@ -53,6 +56,9 @@ catch (PDOException $ex){
             flex-direction:row;
             justify-content:space-around;
             background-color:rgb(244, 92, 92);
+            position: fixed;
+            top: 0;
+            width: 100%;
         }
         a {
             text-decoration:none;
@@ -66,11 +72,10 @@ catch (PDOException $ex){
 </head>
 <body>
      <header>
-        <a href="">Pending Users</a>
-        <a href="">Pending Orders</a>
-        <a href="">Manage Books</a>
+        <a href="AdminDashboard.php">Dashboard</a>
+        <a href="">Add a Book</a>
         <a href="AdminLogOut.php">Logout</a>
-  </header>
+     </header>
      <table border="1" align='center' width='400'>
      <caption>Pending Users requests for account creation</caption>   
      <tr>
@@ -100,7 +105,7 @@ catch (PDOException $ex){
     <caption>Manage Books</caption>
     <tr>
       <th>Image</th>
-      <th>ISPN</th>
+      <th>ISBN</th>
       <th>Title</th>
       <th>Author</th>
       <th>Description</th>
@@ -113,23 +118,25 @@ catch (PDOException $ex){
         extract($details); 
         ?>
       <tr>
-      <td width='120'><img src='<?php echo $Image ?>' width='75'></td>
-      <td width='25'><?php echo $ISPN ?></td>
-      <td width='80'><?php echo $Title ?></td>
-      <td width='80'><?php echo $Author ?></td>
-      <td width='300'><?php echo $Description ?></td>
-      <td width='20'><?php echo $Price ?></td>
-      <td width='10'><?php echo $Quantity ?></td>
-      <td width='200'>
-        <form action="AdminUpdateDetails.php" method="post">
-        <input type="hidden" value="<?php echo $ISPN?>" name="ISPN">
-        <input type='submit' value='Update' name='update'>
-        </form>
-        <form method="post">
-        <input type="hidden" value="<?php echo $ISPN?>" name="ISPN">
-        <input type='submit' value='Delete' name='delete'>
-        </form> </td>
-      </tr>
+        <td width='100'><img src='<?php echo $Image ?>' width='75'></td>
+        <td width='100'><?php echo $ISBN ?></td>
+        <td width='180'><?php echo $Title ?></td>
+        <td width='150'><?php echo $Author ?></td>
+        <td width='300'><?php echo $Description ?></td>
+        <td width='80'><?php echo $Price ?></td>
+        <td width='60'><?php echo $Quantity ?></td>
+        <td width='180'>
+          <form action="AdminUpdateDetails.php" method="post" style="display:inline;">
+            <input type="hidden" value="<?php echo $ISBN ?>" name="ISBN">
+            <input type='submit' value='Update' name='update'>
+          </form>
+          <form method="post" style="display:inline;">
+            <input type="hidden" value="<?php echo $ISBN ?>" name="ISBN">
+            <input type='submit' value='Delete' name='delete'>
+          </form>
+        </td>
+</tr>
+
         <?php
       }
     ?>
