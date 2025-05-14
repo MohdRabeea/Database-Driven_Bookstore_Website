@@ -1,5 +1,5 @@
 <?php
-//require("CheckAdminLoggedIn.php");
+require("CheckAdminLoggedIn.php");
 try{
     require("DB_Connection.php");
     if (isset($_POST['approve'])){

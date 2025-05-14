@@ -1,5 +1,5 @@
 <?php
-session_start();
+require("CheckUserLoggedIn.php");
 if (!isset($_SESSION['UserCart']) || empty($_SESSION['UserCart']))
     echo "<p style='text-align:center;font-size:22px;'>Your Cart is Empty!</p>";
 else{
