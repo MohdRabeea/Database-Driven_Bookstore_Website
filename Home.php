@@ -79,7 +79,7 @@
             </select><br />
             in Stock: <?php echo $Quantity?>
             <input type="hidden" name="isbn" value="<?php echo $ISBN?>">
-            <input type='submit' name="addtocart" value='AddToCart' />
+            <input type='submit' name="addtocart" value='Add To Cart' />
           </form>
             
         <?php

@@ -126,7 +126,7 @@ catch (PDOException $ex){
         <td width='180'><?php echo $Title ?></td>
         <td width='150'><?php echo $Author ?></td>
         <td width='300'><?php echo $Description ?></td>
-        <td width='80'><?php echo $Price ?></td>
+        <td width='80'>BD <?php echo $Price ?></td>
         <td width='60'><?php echo $Quantity ?></td>
         <td width='180'>
           <form action="AdminUpdateDetails.php" method="post" style="display:inline;">
