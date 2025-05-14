@@ -4,6 +4,9 @@
     require("DB_Connection.php");
     $sql = "select * from Books";
     $Books = $db->query($sql);
+    if (isset($_POST['AddToCart'])){
+      
+    }
     $db=null;
     }
     catch(PDOException $ex){
@@ -68,7 +71,7 @@
           echo "<h3 style='color:red'>Out of Stock</h3>";
         else {
          ?>
-          <form method='post' action='addtocart.php'>
+          <form method='post'>
             Quantity:
             <select name='qty'>
               <?php
@@ -77,9 +80,9 @@
                ?>
             </select><br />
             in Stock: <?php echo $Quantity?>
-        </form>
-            <input type='submit' value='Add to Cart' />
+            <input type='submit' value='AddToCart' />
           </form>
+            
         <?php
       }
         ?>

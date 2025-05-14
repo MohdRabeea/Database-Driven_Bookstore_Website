@@ -158,9 +158,9 @@ try{
         <label for="description">Description: </label>
         <textarea name="description" id="description" required></textarea>
         <label for="price">Price: </label>
-        <input type="number" name="price" id="price" va step="0.01" required>
+        <input type="number" name="price" id="price" step="0.01" min="0" required>
         <label for="qty">Quantity: </label>
-        <input type="number" name="quantity" id="qty" value step="1" required>
+        <input type="number" name="quantity" id="qty" step="1" min="0" required>
         <input type="submit" name="add" value="Add Book" id="add">
     </form>
     </div>

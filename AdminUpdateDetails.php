@@ -170,9 +170,9 @@ $msg="";
         <label for="description">Description: </label>
         <textarea name="New_description" id="description" required><?php echo $Description?></textarea>
         <label for="price">Price: </label>
-        <input type="number" name="New_price" id="price" value="<?php echo $Price?>" step="0.01" required>
+        <input type="number" name="New_price" id="price" value="<?php echo $Price?>" step="0.01" min="0" required>
         <label for="qty">Quantity: </label>
-        <input type="number" name="New_quantity" id="qty" value="<?php echo $Quantity?>" step="1" required>
+        <input type="number" name="New_quantity" id="qty" value="<?php echo $Quantity?>" step="1" min="0"required>
         <input type="submit" name="updateBook" value="Update Details" id="update">
     </form>
     </div>
