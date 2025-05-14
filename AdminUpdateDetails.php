@@ -1,32 +1,59 @@
 <?php
 //require("CheckAdminLoggedIn.php");
     $msg="";
-    if (isset($_POST['update']) || isset($_POST['updateBook'])){
-        $ISBN = $_POST['ISBN'];
+    $Image = $ISBN = $Title = $Author = $Description = $Price = $Quantity = "";
         try{
         require("DB_Connection.php");
-        $sql = "SELECT * FROM books WHERE ISBN = '$ISBN'";
-        $row = $db->query($sql);
-        $bookInfo = $row->fetch(PDO::FETCH_ASSOC);
-        extract($bookInfo);
+        if (isset($_POST['update'])){
+            $ISBN = $_POST['ISBN'];
+            $sql = "SELECT * FROM books WHERE ISBN = '$ISBN'";
+            $row = $db->query($sql);
+            $bookInfo = $row->fetch(PDO::FETCH_ASSOC);
+            $Image = $bookInfo['Image'];
+            $ISBN = $bookInfo['ISBN'];
+            $Title = $bookInfo['Title'];
+            $Author = $bookInfo['Author'];
+            $Description = $bookInfo['Description'];
+            $Price = $bookInfo['Price'];
+            $Quantity = $bookInfo['Quantity'];
+        }    
         if (isset($_POST['updateBook'])){
             $new_image = trim($_POST['New_image']);
             $new_isbn = trim($_POST['New_isbn']);
             $new_title = trim($_POST['New_title']);
             $new_author = trim($_POST['New_author']);
             $new_description = trim($_POST['New_description']);
-            $new_price = trim($_POST['price']);
+            $new_price = trim($_POST['New_price']);
             $new_quantity = trim($_POST['New_quantity']);
             if ($new_image =="" || $new_isbn =="" || $new_title =="" || $new_author =="" 
-                || $new_description =="" || $new_price =="" || $new_quantity==""){
+                || $new_description =="" || $new_price =="" || $new_quantity=="")
             $msg = "Missing field!";
+        
+            else if (!preg_match("/^[0-9]{13}$/",$new_isbn))
+            $msg = "ISBN should be 13 digits!";
+            else{
+                $sql = "UPDATE books SET ISBN = :isbn,Title=:title,Author=:author
+                        ,Description = :desc,Image=:img,Price =:price,Quantity=:qty
+                        WHERE ISBN = :isbn";
+                $stmt = $db->prepare($sql);
+                $stmt ->bindValue(':isbn',$new_isbn);
+                $stmt ->bindValue(':title',$new_title);    
+                $stmt ->bindValue(':author',$new_author);    
+                $stmt ->bindValue(':desc',$new_description);    
+                $stmt ->bindValue(':img',$new_image);            
+                $stmt ->bindValue(':price',$new_price);
+                $stmt ->bindValue(':qty',$new_quantity);
+                $stmt ->execute();
+                header("Location: AdminDashboard.php");
+                $db = null;
+                exit();
             }
-            else
         }
+        $db = null;    
         }
         catch (PDOException $ex){
             die($ex->getMessage());
-        }  
+        }
         ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -54,8 +81,7 @@
         background-color:rgb(147, 30, 30);
         }
         body {
-        margin: 0;
-        padding: 0;
+        margin-top: 30px;
         background-color: #fdfdfd;
         font-family: Arial, sans-serif;
         }
@@ -78,6 +104,7 @@
 
         h2 {
         font-family: "Comic Sans MS", cursive, sans-serif;
+        font-weight:bold;
         background-color: rgb(244, 92, 92);
         color: white;
         padding: 10px;
@@ -144,7 +171,7 @@
         <label for="title">Title: </label>
         <input type="text" name="New_title" id="title" value="<?php echo $Title?>" required>
         <label for="author">Author: </label>
-        <input type="text" name="New_author" id="auhtor" value="<?php echo $Author?>" required>     
+        <input type="text" name="New_author" id="author" value="<?php echo $Author?>" required>     
         <label for="description">Description: </label>
         <textarea name="New_description" id="description" required><?php echo $Description?></textarea>
         <label for="price">Price: </label>
@@ -153,8 +180,9 @@
         <input type="number" name="New_quantity" id="qty" value="<?php echo $Quantity?>" step="1" required>
         <input type="submit" name="updateBook" value="Update Details" id="update">
     </form>
+    </div>
         <?php
-    }
+        echo"<p style='color:red;text-align:center;font-size:18px;'>$msg</p>";
     include("footer.php");
 ?>
 </body>
