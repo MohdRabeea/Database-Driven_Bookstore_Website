@@ -74,7 +74,7 @@
             <select name='qty'>
               <?php
                 for($i=1;$i<=$Quantity;++$i)
-                  echo "<option value='$i'>$i</option>\n";
+                  echo "<option>$i</option>\n";
                ?>
             </select><br />
             in Stock: <?php echo $Quantity?>

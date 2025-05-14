@@ -9,10 +9,6 @@ else{
     catch(PDOException $ex){
         $ex->getMessage();
     }
-    if (isset($_POST['remove'])){
-        $isbn = $_POST['isbn'];
-        unset($_SESSION['UserCart'][$isbn]);
-    }
 }
 ?>
 <!DOCTYPE html>
@@ -32,12 +28,12 @@ else{
             top: 0;
             width: 100%;
           }
-          a {
+          header a {
               text-decoration:none;
               color:white;
               font-size:20px;
           }
-          a:hover{
+          header a:hover{
               background-color:rgb(38, 84, 143);
           }
           body{
@@ -60,6 +56,7 @@ else{
     ?>
     <table border="1" align="center">
         <caption>Cart</caption>
+        <form action="ProcessCart.php" method="post">
           <tr>
             <th>Image</th>
             <th>Details</th>
@@ -86,19 +83,30 @@ else{
                 BD <?php echo $Price?>
             </td>
             <td align="center">
-                <?php echo $qty?>  <!-- This needs to be changed-->
+            <select name='qty[]'>
+              <?php
+                for ($i = 1; $i <= $Quantity; $i++) {
+                $selected = ($i == $qty) ? "selected" : "";
+                echo "<option value='$i' $selected>$i</option>";
+                }
+               ?>
+            </select>
+            <input type="hidden" name="isbn[]" value="<?php echo $isbn?>">
             </td>
             <td>
-                <form method="post">
-                    <input type="hidden" name="isbn" value="<?php echo $ISBN?>">
-                    <input type="submit" name="remove" value="Remove">
-                </form>
+                <a href='RemoveCart.php?isbn=<?php echo $isbn ?>'>Remove</a>
             </td>
            </tr>
           <?php  
           } //for the loop
           ?>
-          
+          <tr>
+            <td colspan="5" align="center">
+                <input type="submit" name="updateAll" value="Update All">
+                <input type="submit" name="checkout" value="Proceed to Checkout">
+            </td>
+          </tr>  
+          </form>
     </table>
     <?php
     } //for if statement 
