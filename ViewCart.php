@@ -52,6 +52,12 @@ else{
         <!-- Admin login maybe? -->
     </header>
     <?php
+    if(isset($_GET['status'])){
+    switch($_GET['status']){
+        case 1: echo "<p style='color:green;text-align:center;font-size:18px;'>Cart Updated Successfully!</p>"; break;
+        case 2: echo "<p style='color:green;text-align:center;font-size:18px;'>Item Removed Successfully!</p>"; break;
+    }   
+    }
     if (isset($_SESSION['UserCart']) && !empty($_SESSION['UserCart'])){ 
     ?>
     <table border="1" align="center">
