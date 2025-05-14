@@ -65,15 +65,18 @@ catch (PDOException $ex){
             color:white;
             font-size:20px;
           }
-          a:hover{
-            background-color:rgb(147, 30, 30);
-          }
+        a:hover{
+          background-color:rgb(147, 30, 30);
+        }
+        table{
+        border-collapse: collapse;
+        }
     </style>
 </head>
 <body>
      <header>
         <a href="AdminDashboard.php">Dashboard</a>
-        <a href="">Add a Book</a>
+        <a href="AdminAddBook.php">Add a Book</a>
         <a href="AdminLogOut.php">Logout</a>
      </header>
      <table border="1" align='center' width='400'>

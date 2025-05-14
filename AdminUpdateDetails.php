@@ -1,60 +1,55 @@
 <?php
-//require("CheckAdminLoggedIn.php");
-    $msg="";
-    $Image = $ISBN = $Title = $Author = $Description = $Price = $Quantity = "";
-        try{
-        require("DB_Connection.php");
-        if (isset($_POST['update'])){
-            $ISBN = $_POST['ISBN'];
-            $sql = "SELECT * FROM books WHERE ISBN = '$ISBN'";
-            $row = $db->query($sql);
-            $bookInfo = $row->fetch(PDO::FETCH_ASSOC);
-            $Image = $bookInfo['Image'];
-            $ISBN = $bookInfo['ISBN'];
-            $Title = $bookInfo['Title'];
-            $Author = $bookInfo['Author'];
-            $Description = $bookInfo['Description'];
-            $Price = $bookInfo['Price'];
-            $Quantity = $bookInfo['Quantity'];
-        }    
-        if (isset($_POST['updateBook'])){
-            $new_image = trim($_POST['New_image']);
-            $new_isbn = trim($_POST['New_isbn']);
-            $new_title = trim($_POST['New_title']);
-            $new_author = trim($_POST['New_author']);
-            $new_description = trim($_POST['New_description']);
-            $new_price = trim($_POST['New_price']);
-            $new_quantity = trim($_POST['New_quantity']);
-            if ($new_image =="" || $new_isbn =="" || $new_title =="" || $new_author =="" 
-                || $new_description =="" || $new_price =="" || $new_quantity=="")
-            $msg = "Missing field!";
-        
-            else if (!preg_match("/^[0-9]{13}$/",$new_isbn))
-            $msg = "ISBN should be 13 digits!";
-            else{
-                $sql = "UPDATE books SET ISBN = :isbn,Title=:title,Author=:author
-                        ,Description = :desc,Image=:img,Price =:price,Quantity=:qty
-                        WHERE ISBN = :isbn";
-                $stmt = $db->prepare($sql);
-                $stmt ->bindValue(':isbn',$new_isbn);
-                $stmt ->bindValue(':title',$new_title);    
-                $stmt ->bindValue(':author',$new_author);    
-                $stmt ->bindValue(':desc',$new_description);    
-                $stmt ->bindValue(':img',$new_image);            
-                $stmt ->bindValue(':price',$new_price);
-                $stmt ->bindValue(':qty',$new_quantity);
-                $stmt ->execute();
-                header("Location: AdminDashboard.php");
-                $db = null;
-                exit();
-            }
+require("CheckAdminLoggedIn.php");
+$msg="";
+    try{
+    require("DB_Connection.php");
+    if (isset($_POST['update'])){
+        $ISBN = $_POST['ISBN'];
+        $sql = "SELECT * FROM books WHERE ISBN = '$ISBN'";
+        $row = $db->query($sql);
+        $_SESSION['bookInfo'] = $row->fetch(PDO::FETCH_ASSOC);
+    }    
+    if (isset($_POST['updateBook'])){
+        $new_image = trim($_POST['New_image']);
+        $new_isbn = trim($_POST['New_isbn']);
+        $new_title = trim($_POST['New_title']);
+        $new_author = trim($_POST['New_author']);
+        $new_description = trim($_POST['New_description']);
+        $new_price = trim($_POST['New_price']);
+        $new_quantity = trim($_POST['New_quantity']);
+        if ($new_image =="" || $new_isbn =="" || $new_title =="" || $new_author =="" 
+            || $new_description =="" || $new_price =="" || $new_quantity=="")
+        $msg = "Missing field!";
+    
+        else if (!preg_match("/^[0-9]{13}$/",$new_isbn))
+        $msg = "ISBN should be 13 digits!";
+        else{
+            $sql = "UPDATE books SET ISBN = :isbn,Title=:title,Author=:author
+                    ,Description = :desc,Image=:img,Price =:price,Quantity=:qty
+                    WHERE ISBN = :isbn";
+            $stmt = $db->prepare($sql);
+            $stmt ->bindValue(':isbn',$new_isbn);
+            $stmt ->bindValue(':title',$new_title);    
+            $stmt ->bindValue(':author',$new_author);    
+            $stmt ->bindValue(':desc',$new_description);    
+            $stmt ->bindValue(':img',$new_image);            
+            $stmt ->bindValue(':price',$new_price);
+            $stmt ->bindValue(':qty',$new_quantity);
+            $stmt ->execute();
+            unset($_SESSION['$bookInfo']);
+            header("Location: AdminDashboard.php");
+            $db = null;
+            exit();
         }
-        $db = null;    
-        }
-        catch (PDOException $ex){
-            die($ex->getMessage());
-        }
-        ?>
+    }
+    if (isset($_SESSION['bookInfo']))
+        extract($_SESSION['bookInfo']);
+    $db = null;    
+    }
+    catch (PDOException $ex){
+        die($ex->getMessage());
+    }
+    ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
