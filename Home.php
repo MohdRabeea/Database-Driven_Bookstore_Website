@@ -1,5 +1,5 @@
 <?php
-    require("CheckUserLoggedIn.php");
+// require("CheckUserLoggedIn.php");
     try{
     require("DB_Connection.php");
     $sql = "select * from Books";

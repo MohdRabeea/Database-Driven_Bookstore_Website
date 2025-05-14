@@ -2,7 +2,6 @@
 //require("CheckAdminLoggedIn.php");
 try{
     require("DB_Connection.php");
-    
     if (isset($_POST['approve'])){
     $uname = $_POST['username'];
     $sql = "select * from pendingusers where username = '$uname'";
@@ -23,6 +22,15 @@ try{
     }
     $sql = "select * from pendingusers";
     $pendingUsers = $db->query($sql);
+     
+    if (isset($_POST['delete'])){
+      $ISPN = $_POST['ISPN'];
+      $sql = "DELETE FROM books WHERE ISPN = '$ISPN'";
+      $db->exec($sql);
+    }
+    $sql = "select * from books";
+    $Books = $db->query($sql);
+
     $db=null;
 }
 catch (PDOException $ex){
@@ -61,7 +69,7 @@ catch (PDOException $ex){
         <a href="">Pending Users</a>
         <a href="">Pending Orders</a>
         <a href="">Manage Books</a>
-        <a href="">Logout</a>
+        <a href="AdminLogOut.php">Logout</a>
   </header>
      <table border="1" align='center' width='400'>
      <caption>Pending Users requests for account creation</caption>   
@@ -72,7 +80,6 @@ catch (PDOException $ex){
   <?php
   while($Userinfo=$pendingUsers->fetch(PDO::FETCH_ASSOC)){
     extract($Userinfo);
-      //if (!isset($_POST['approve']) && !isset($_POST['deny'])){
       ?>
         <tr>
             <td><?php echo $Userinfo['Username']?></td>
@@ -83,11 +90,49 @@ catch (PDOException $ex){
         </form></td>
         </tr>
     <?php
-     // }
       }
     ?>
       </td>
     </tr>
+  </table>
+        
+  <table border="1" align="center">
+    <caption>Manage Books</caption>
+    <tr>
+      <th>Image</th>
+      <th>ISPN</th>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Description</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Manage</th>
+    </tr>
+    <?php
+      while ($details = $Books->fetch(PDO::FETCH_ASSOC)){
+        extract($details); 
+        ?>
+      <tr>
+      <td width='120'><img src='<?php echo $Image ?>' width='75'></td>
+      <td width='25'><?php echo $ISPN ?></td>
+      <td width='80'><?php echo $Title ?></td>
+      <td width='80'><?php echo $Author ?></td>
+      <td width='300'><?php echo $Description ?></td>
+      <td width='20'><?php echo $Price ?></td>
+      <td width='10'><?php echo $Quantity ?></td>
+      <td width='200'>
+        <form action="AdminUpdateDetails.php" method="post">
+        <input type="hidden" value="<?php echo $ISPN?>" name="ISPN">
+        <input type='submit' value='Update' name='update'>
+        </form>
+        <form method="post">
+        <input type="hidden" value="<?php echo $ISPN?>" name="ISPN">
+        <input type='submit' value='Delete' name='delete'>
+        </form> </td>
+      </tr>
+        <?php
+      }
+    ?>
   </table>
   <?php
   include("footer.php"); 
