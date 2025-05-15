@@ -30,7 +30,8 @@ try{
     }
     $sql = "select * from books";
     $Books = $db->query($sql);
-
+    $sql = "SELECT * FROM orders WHERE status='Pending Approval'";
+    $Orders = $db->query($sql);
     $db=null;
 }
 catch (PDOException $ex){
@@ -144,18 +145,28 @@ catch (PDOException $ex){
       }
     ?>
   </table>
-  <table border="1" align='center' width='400'>
+  <table border="1" align='center' width='900'>
      <caption>Pending User Orders for approval</caption>   
      <tr>
+        <th>Order ID</th>
         <th>Username</th>
+        <th>Total Amount</th>
+        <th>Order Date</th>
+        <th>Shipping Address</th>
+        <th>Payment Method</th>
         <th>Decision</th>
      </tr>   
   <?php
-  while($Userinfo=$pendingUsers->fetch(PDO::FETCH_ASSOC)){
-    extract($Userinfo);
+  while($details=$Orders->fetch(PDO::FETCH_ASSOC)){
+    extract($details);
       ?>
         <tr>
-            <td><?php echo $Userinfo['Username']?></td>
+            <td><?php echo $Order_ID?></td>
+            <td><?php echo $Username?></td>
+            <td><?php echo $Total_amount?></td>
+            <td><?php echo $Order_date?></td>
+            <td><?php echo $Shipping_address?></td>
+            <td><?php echo $Payment_method?></td>
             <td><form method="post">
             <input type="hidden" name="username" value="<?php echo $Userinfo['Username']?>">
             <input type="submit" name="approve" value="Approve">

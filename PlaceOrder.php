@@ -40,9 +40,9 @@ if (isset($_POST['placeOrder'])){
         $db->rollBack();
         die($ex->getMessage());
     }
-    echo "<p style='color:green;text-align:center;font-size:24px'>Order Request Sent to Admin!<p><br>";
-    echo "<p style='text-align:center;font-size:24px'>Thank you for ordering!<p><br>";
-    echo "<a href='Home.php' style='text-align:center;font-size:24px'> Return to Home page<p><br>";
+    echo "<p style='color:green;text-align:center;font-size:24px'>Order Request Sent to Admin!</p><br>";
+    echo "<p style='text-align:center;font-size:24px'>Thank you for ordering!</p><br>";
+    echo "<p style='text-align:center;font-size:24px'> Return to <a href='Home.php'>Home page</a></p><br>";
     include("footer.php");
 }
 ?>
