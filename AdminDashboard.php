@@ -138,11 +138,35 @@ catch (PDOException $ex){
             <input type='submit' value='Delete' name='delete'>
           </form>
         </td>
-</tr>
+    </tr>
 
         <?php
       }
     ?>
+  </table>
+  <table border="1" align='center' width='400'>
+     <caption>Pending User Orders for approval</caption>   
+     <tr>
+        <th>Username</th>
+        <th>Decision</th>
+     </tr>   
+  <?php
+  while($Userinfo=$pendingUsers->fetch(PDO::FETCH_ASSOC)){
+    extract($Userinfo);
+      ?>
+        <tr>
+            <td><?php echo $Userinfo['Username']?></td>
+            <td><form method="post">
+            <input type="hidden" name="username" value="<?php echo $Userinfo['Username']?>">
+            <input type="submit" name="approve" value="Approve">
+            <input type="submit" name="deny" value="Deny">
+        </form></td>
+        </tr>
+    <?php
+      }
+    ?>
+      </td>
+    </tr>
   </table>
   <?php
   include("footer.php"); 

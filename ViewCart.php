@@ -89,15 +89,15 @@ else{
                 BD <?php echo $Price?>
             </td>
             <td align="center">
-            <select name='qty[]'>
+            <select name='qty[]'> <!-- ???-->
               <?php
                 for ($i = 1; $i <= $Quantity; $i++) {
-                $selected = ($i == $qty) ? "selected" : "";
-                echo "<option value='$i' $selected>$i</option>";
+                $selected = ($i == $qty) ? "selected" : ""; //????
+                echo "<option value='$i' $selected>$i</option>"; 
                 }
                ?>
             </select>
-            <input type="hidden" name="isbn[]" value="<?php echo $isbn?>">
+            <input type="hidden" name="isbn[]" value="<?php echo $isbn?>"> <!-- ???-->
             </td>
             <td>
                 <a href='RemoveCart.php?isbn=<?php echo $isbn ?>'>Remove</a>
