@@ -168,7 +168,7 @@ catch (PDOException $ex){
             <td><?php echo $Shipping_address?></td>
             <td><?php echo $Payment_method?></td>
             <td><form method="post">
-            <input type="hidden" name="username" value="<?php echo $Userinfo['Username']?>">
+            <input type="hidden" name="username" value="<?php echo $Order_ID?>">
             <input type="submit" name="approve" value="Approve">
             <input type="submit" name="deny" value="Deny">
         </form></td>
