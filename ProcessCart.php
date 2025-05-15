@@ -120,7 +120,7 @@ require("CheckUserLoggedIn.php");
         $BookInfo = $row->fetch(PDO::FETCH_ASSOC);
         extract($BookInfo);
         $Total += $Price*$qtys[$index]; 
-        echo  $qtys[$index] ."x of ". $Title ."<br>";
+        echo  $qtys[$index] ."x ". $Title ."<br>";
       ?>
       <input type="hidden" name="isbn[]" value="<?php echo $ISBN?>">
       <input type="hidden" name="qty[]" value="<?php echo $qtys[$index]?>">
