@@ -30,6 +30,7 @@ try{
     }
     $sql = "select * from books";
     $Books = $db->query($sql);
+
     $sql = "SELECT * FROM orders WHERE status='Pending Approval'";
     $Orders = $db->query($sql);
     $db=null;
@@ -70,6 +71,7 @@ catch (PDOException $ex){
           background-color:rgb(147, 30, 30);
         }
         table{
+        margin-top:20px;
         border-collapse: collapse;
         }
     </style>
@@ -104,7 +106,40 @@ catch (PDOException $ex){
       </td>
     </tr>
   </table>
-        
+  <table border="1" align='center' width='900'>
+     <caption>Pending User Orders for approval</caption>   
+     <tr>
+        <th>Order ID</th>
+        <th>Username</th>
+        <th>Total Amount</th>
+        <th>Order Date</th>
+        <th>Shipping Address</th>
+        <th>Payment Method</th>
+        <th>Decision</th>
+     </tr>   
+  <?php
+  while($details=$Orders->fetch(PDO::FETCH_ASSOC)){
+    extract($details);
+      ?>
+        <tr>
+            <td><?php echo $Order_ID?></td>
+            <td><?php echo $Username?></td>
+            <td><?php echo $Total_amount?></td>
+            <td><?php echo $Order_date?></td>
+            <td><?php echo $Shipping_address?></td>
+            <td><?php echo $Payment_method?></td>
+            <td><form method="post">
+            <input type="hidden" name="username" value="<?php echo $Order_ID?>">
+            <input type="submit" name="approve" value="Approve">
+            <input type="submit" name="deny" value="Deny">
+        </form></td>
+        </tr>
+    <?php
+      }
+    ?>
+      </td>
+    </tr>
+  </table>
   <table border="1" align="center">
     <caption>Manage Books</caption>
     <tr>
@@ -144,40 +179,6 @@ catch (PDOException $ex){
         <?php
       }
     ?>
-  </table>
-  <table border="1" align='center' width='900'>
-     <caption>Pending User Orders for approval</caption>   
-     <tr>
-        <th>Order ID</th>
-        <th>Username</th>
-        <th>Total Amount</th>
-        <th>Order Date</th>
-        <th>Shipping Address</th>
-        <th>Payment Method</th>
-        <th>Decision</th>
-     </tr>   
-  <?php
-  while($details=$Orders->fetch(PDO::FETCH_ASSOC)){
-    extract($details);
-      ?>
-        <tr>
-            <td><?php echo $Order_ID?></td>
-            <td><?php echo $Username?></td>
-            <td><?php echo $Total_amount?></td>
-            <td><?php echo $Order_date?></td>
-            <td><?php echo $Shipping_address?></td>
-            <td><?php echo $Payment_method?></td>
-            <td><form method="post">
-            <input type="hidden" name="username" value="<?php echo $Order_ID?>">
-            <input type="submit" name="approve" value="Approve">
-            <input type="submit" name="deny" value="Deny">
-        </form></td>
-        </tr>
-    <?php
-      }
-    ?>
-      </td>
-    </tr>
   </table>
   <?php
   include("footer.php"); 
