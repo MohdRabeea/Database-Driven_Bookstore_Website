@@ -72,7 +72,6 @@
 
       <label for="name">Username:</label>
       <input type="text" name="username" id="name" required autocomplete="off"/>
-        <!-- Email maybe needed here-->
       <label for="pass">Password:</label>
       <input type="password" name="password" id="pass" required />
         <label for="C_pass">Confirm Password:</label>
@@ -84,9 +83,9 @@
 $pattern = "/^(?=.*[0-9])(?=.*[_#@%\*\-!])[A-Z][A-Za-z0-9_#@%\*\-!]{7,}$/";
 
 if (isset($_POST['signup'])) {
-    $uname = trim($_POST['username']);
-    $pass = trim($_POST['password']);
-    $Cpass = trim($_POST['Confirm_password']);
+    $uname = clear_input($_POST['username']);
+    $pass = clear_input($_POST['password']);
+    $Cpass = clear_input($_POST['Confirm_password']);
 
     if ($uname == "" || $pass == "" || $Cpass == "") {
         echo "<p style='color:red;text-align:center;font-size:18px;'>Missing field!</p>";
@@ -127,6 +126,9 @@ if (isset($_POST['signup'])) {
         <p style="text-align:center;font-size:18px;">Go back to <a href="UserLogin.php">Login</a></p>;
     <?php    
     include("footer.php");
+    function clear_input($x){  
+    return htmlspecialchars(trim($x));
+}
     ?>
 </body>
 </html>
