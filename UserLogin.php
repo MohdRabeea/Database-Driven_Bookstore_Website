@@ -85,8 +85,8 @@ if (isset($_SESSION['ActiveUser']))
   </div>
     <?php
         if (isset($_POST['login'])){
-          $uname =  trim($_POST['username']);
-          $pass = trim($_POST['password']); 
+          $uname =  clear_input($_POST['username']);
+          $pass = clear_input($_POST['password']); 
           if ($uname=="" || $pass=="")
               echo "<p style='color:red;text-align:center;font-size:18px;'>Missing field! <p>";
           else{
@@ -115,5 +115,9 @@ if (isset($_SESSION['ActiveUser']))
   <p style="text-align:center;font-size:18px;">Don't have an account? <a href="UserSignUp.php">Sign up</a></p>
   <p style="text-align:center;font-size:18px;">An admin? <a href="AdminLogin.php">Admin Login</a></p>;
 </body>
-<?php include("footer.php"); ?>
+<?php include("footer.php"); 
+function clear_input($x){  
+  return htmlspecialchars(trim($x));
+}
+?>
 </html>

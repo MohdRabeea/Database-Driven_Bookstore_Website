@@ -127,8 +127,8 @@ catch (PDOException $ex){
             <td><?php echo $Order_date?></td>
             <td><?php echo $Shipping_address?></td>
             <td><?php echo $Payment_method?></td>
-            <td><form method="post">
-            <input type="hidden" name="username" value="<?php echo $Order_ID?>">
+            <td><form method="post" action="AdminManageOrders.php">
+            <input type="hidden" name="order_ID" value="<?php echo $Order_ID?>">
             <input type="submit" name="approve" value="Approve">
             <input type="submit" name="deny" value="Deny">
         </form></td>
