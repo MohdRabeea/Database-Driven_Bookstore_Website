@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 15, 2025 at 04:05 PM
+-- Generation Time: May 17, 2025 at 07:42 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -60,14 +60,14 @@ CREATE TABLE `books` (
 --
 
 INSERT INTO `books` (`ISBN`, `Title`, `Author`, `Description`, `Image`, `Price`, `Quantity`) VALUES
-(9780063157170, 'Messi vs Ronaldo: One Rivalry, Two GOATs', 'Jonathan Clegg, Joshua Robinson', 'A dual biography exploring the legendary careers of football’s greatest modern rivalry — Lionel Messi and Cristiano Ronaldo.', 'img/7 Messi vs Ronaldo One Rivalry Two GOATs.jpg', 4.9, 3),
-(9780073523323, 'Database System Concepts', 'Abraham Silberschatz, Henry Korth, S. Sudarshan', 'Popular textbook for learning database fundamentals including relational models and SQL.', 'img/5 Database System Concepts.jpg', 15.9, 27),
-(9780131103627, 'The C Programming Language', 'Brian W. Kernighan, Dennis M. Ritchie', 'Classic reference book for learning C programming, written by the language’s creators.', 'img/1 The C Programming Language.jpg', 5.7, 42),
-(9780134093413, 'Computer Networking: A Top-Down Approach', 'James Kurose, Keith Ross', 'Widely used textbook that teaches networking concepts starting from the application layer.', 'img/6 Computer Networking A Top-Down Approach.jpg', 22.9, 1),
-(9780262033848, 'Introduction to Algorithms', 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein', 'Comprehensive book covering modern algorithms with a balance between theory and practice.', 'img/2 Introduction to Algorithms.jpg', 9.9, 1),
-(9780393324815, 'Moneyball: The Art of Winning an Unfair Game', 'Michael Lewis', 'How data analytics and sabermetrics changed baseball and gave underdogs a new way to win.', 'img/8 Moneyball The Art of Winning an Unfair Game.jpg', 8.9, 11),
-(9780439139601, 'Harry Potter and the Goblet of Fire', 'J.K. Rowling', 'Harry faces new magical challenges in the Triwizard Tournament at Hogwarts.', 'img/4 Harry Potter and the Goblet of Fire.jpg', 12.9, 5),
-(9780596009205, 'Head First Java', 'Kathy Sierra, Bert Bates', 'A visually rich guide to Java programming with engaging exercises and real-world examples.', 'img/3 Head First Java.jpg', 7.2, 3);
+(9780063157170, 'Messi vs Ronaldo: One Rivalry, Two GOATs', 'Jonathan Clegg', 'A dual biography exploring the legendary careers of football’s greatest modern rivalry — Lionel Messi and Cristiano Ronaldo.', 'img/7 Messi vs Ronaldo One Rivalry Two GOATs.jpg', 4.9, 13),
+(9780073523323, 'Database System Concepts', 'Abraham Silberschatz', 'Popular textbook for learning database fundamentals including relational models and SQL.', 'img/5 Database System Concepts.jpg', 15.9, 3),
+(9780131103627, 'The C Programming Language', 'Brian W. Kernighan', 'Classic reference book for learning C programming, written by the language’s creators.', 'img/1 The C Programming Language.jpg', 5.7, 17),
+(9780134093413, 'Computer Networking: A Top-Down Approach', 'James Kurose, Keith Ross', 'Widely used textbook that teaches networking concepts starting from the application layer.', 'img/6 Computer Networking A Top-Down Approach.jpg', 22.9, 0),
+(9780262033848, 'Introduction to Algorithms', 'Thomas H. Cormen', 'Comprehensive book covering modern algorithms with a balance between theory and practice.', 'img/2 Introduction to Algorithms.jpg', 9.9, 25),
+(9780393324815, 'Moneyball: The Art of Winning an Unfair Game', 'Michael Lewis', 'How data analytics and sabermetrics changed baseball and gave underdogs a new way to win.', 'img/8 Moneyball The Art of Winning an Unfair Game.jpg', 8.9, 20),
+(9780439139601, 'Harry Potter and the Goblet of Fire', 'J.K. Rowling', 'Harry faces new magical challenges in the Triwizard Tournament at Hogwarts.', 'img/4 Harry Potter and the Goblet of Fire.jpg', 12.9, 17),
+(9780596009205, 'Head First Java', 'Kathy Sierra', 'A visually rich guide to Java programming with engaging exercises and real-world examples.', 'img/3 Head First Java.jpg', 7.2, 13);
 
 -- --------------------------------------------------------
 
@@ -81,6 +81,14 @@ CREATE TABLE `orderdetails` (
   `Price_per_unit` float NOT NULL,
   `Quantity` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `orderdetails`
+--
+
+INSERT INTO `orderdetails` (`Order_ID`, `ISBN`, `Price_per_unit`, `Quantity`) VALUES
+(7, 9780073523323, 15.9, 8),
+(7, 9780131103627, 5.7, 10);
 
 -- --------------------------------------------------------
 
@@ -97,6 +105,13 @@ CREATE TABLE `orders` (
   `Payment_method` varchar(20) NOT NULL,
   `status` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`Order_ID`, `Username`, `Total_amount`, `Order_date`, `Shipping_address`, `Payment_method`, `status`) VALUES
+(7, 'Test', 184.2, '2025-05-15', '123 8008', 'Cash on Delivery', 'Approved');
 
 -- --------------------------------------------------------
 
@@ -157,7 +172,7 @@ ALTER TABLE `orders`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `Order_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `Order_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
