@@ -97,7 +97,7 @@
           $hashedpass = password_hash($pass,PASSWORD_DEFAULT);
           $sql = "SELECT * FROM admins WHERE username = :un";
           $stmt = $db->prepare($sql);
-          $stmt ->bindValue(':un',$uname);
+          $stmt ->bindValue(':un',$uname); //to prevent sql injection
           $stmt ->execute();
           if ($stmt->rowCount() == 0) {
           $sql = "INSERT INTO admins (Username, Password) VALUES (:un, :pw)";
