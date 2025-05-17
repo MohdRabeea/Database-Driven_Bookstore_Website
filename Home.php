@@ -45,7 +45,6 @@ require("CheckUserLoggedIn.php");
         <a href="Home.php">Home</a>
         <a href="ViewCart.php">View Cart</a>
         <a href="UserLogout.php">Logout</a>
-        <!-- Admin login maybe? -->
   </header>
   <table align='center' width='600'>
   <?php

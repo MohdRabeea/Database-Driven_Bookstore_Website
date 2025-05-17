@@ -17,7 +17,7 @@ if (isset($_POST['placeOrder'])){
         $stmt->bindValue(':total', $Total);
         $stmt->bindValue(':addr', $Shipping_address);
         $stmt->bindValue(':payment_method', $payment_method);
-        $stmt->execute();
+        $stmt->execute(); 
         $Order_ID = $db->lastInsertId();
         foreach($ISBNs as $index => $isbn){
             $sql = "SELECT Price,Quantity FROM books WHERE ISBN = '$isbn'";

@@ -107,7 +107,6 @@ require("CheckUserLoggedIn.php");
         <a href="Home.php">Home</a>
         <a href="ViewCart.php">View Cart</a>
         <a href="UserLogout.php">Logout</a>
-        <!-- Admin login maybe? -->
      </header>
     <div class="container">
     <form method="post" action="PlaceOrder.php">

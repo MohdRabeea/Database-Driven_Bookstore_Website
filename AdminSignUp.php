@@ -81,7 +81,7 @@
     </form>
   </div>
     <?php
-    $pattern = "/^(?=.*[0-9])(?=.*[_#@%\*\-!])[A-Z][A-Za-z0-9_#@%\*\-!]{7,24}$/";
+    $pattern = "/^(?=.*[0-9])(?=.*[_#@%\*\-!])[A-Z][A-Za-z0-9_#@%\*\-!]{7,}$/";
      if (isset($_POST['signup'])){
       $uname =  trim($_POST['username']);
       $pass = trim($_POST['password']); 
@@ -90,7 +90,7 @@
           echo "<p style='color:red;text-align:center;font-size:18px;'>Missing field! </p>";
       else if ($pass != $Cpass)
             echo "<p style='color:red;text-align:center;font-size:18px;'>Passwords doesn't match! </p>";
-      else if (!preg_match($pattern,$pass)) //max?
+      else if (!preg_match($pattern,$pass)) 
           echo "<p style='color:red;text-align:center;font-size:18px;'>Weak Password: password should be at least 8 characters, must start with a capital letter, contains at least 1 digit, and 1 special character (_#@%\*\-!). </p>";
       else{
           try{

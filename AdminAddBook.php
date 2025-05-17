@@ -33,7 +33,7 @@ try{
             exit();
         }
     }
-    $db = null; //just in case
+    $db = null; 
     }
     catch (PDOException $ex){
         die($ex->getMessage());

@@ -81,7 +81,7 @@
     </form>
   </div>
     <?php
-$pattern = "/^(?=.*[0-9])(?=.*[_#@%\*\-!])[A-Z][A-Za-z0-9_#@%\*\-!]{7,24}$/";
+$pattern = "/^(?=.*[0-9])(?=.*[_#@%\*\-!])[A-Z][A-Za-z0-9_#@%\*\-!]{7,}$/";
 
 if (isset($_POST['signup'])) {
     $uname = trim($_POST['username']);
@@ -113,7 +113,7 @@ if (isset($_POST['signup'])) {
 
                 echo "<p style='color:green;text-align:center;font-size:18px;'>Request sent to admin</p>";
             } else {
-                echo "<p style='color:red;text-align:center;font-size:18px;'>Username already taken!</p>"; //Test if this works later
+                echo "<p style='color:red;text-align:center;font-size:18px;'>Username already taken!</p>"; 
             }
 
             $db = null;

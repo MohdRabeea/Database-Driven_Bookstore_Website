@@ -90,7 +90,6 @@ catch (PDOException $ex){
      </tr>   
   <?php
   while($Userinfo=$pendingUsers->fetch(PDO::FETCH_ASSOC)){
-    extract($Userinfo);
       ?>
         <tr>
             <td><?php echo $Userinfo['Username']?></td>
