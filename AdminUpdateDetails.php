@@ -1,6 +1,7 @@
 <?php
 require("CheckAdminLoggedIn.php");
 $msg="";
+$exist = false;
     try{
     require("DB_Connection.php");
     if (isset($_POST['update'])){
@@ -20,10 +21,18 @@ $msg="";
         if ($new_image =="" || $new_isbn =="" || $new_title =="" || $new_author =="" 
             || $new_description =="" || $new_price =="" || $new_quantity=="")
         $msg = "Missing field!";
-    
         else if (!preg_match("/^[0-9]{13}$/",$new_isbn))
         $msg = "ISBN should be 13 digits!";
         else{
+            $sql = "SELECT ISBN FROM books";
+            $row = $db->query($sql);
+            while (($ISBN = $row->fetchColumn()) && !$exist){
+            if ($isbn == $ISBN){
+                $msg = "Book already exists!";
+                $exist = true;
+            }
+            }
+        if (!$exist){
             $sql = "UPDATE books SET ISBN = :isbn,Title=:title,Author=:author
                     ,Description = :desc,Image=:img,Price =:price,Quantity=:qty
                     WHERE ISBN = :isbn";
@@ -41,6 +50,7 @@ $msg="";
             $db = null;
             exit();
         }
+    }
     }
     if (isset($_SESSION['bookInfo']))
         extract($_SESSION['bookInfo']);

@@ -1,6 +1,7 @@
 <?php
 require("CheckAdminLoggedIn.php");
 $msg="";
+$exist = false;
 try{
     require("DB_Connection.php");
     if (isset($_POST['add'])){
@@ -17,6 +18,15 @@ try{
         else if (!preg_match("/^[0-9]{13}$/",$isbn))
         $msg = "ISBN should be 13 digits!";
         else{
+            $sql = "SELECT ISBN FROM books";
+            $row = $db->query($sql);
+            while (($ISBN = $row->fetchColumn()) && !$exist){
+            if ($isbn == $ISBN){
+                $msg = "Book already exists!";
+                $exist = true;
+            }
+            }
+        if (!$exist){
             $sql = "INSERT INTO  books(ISBN,Title,Author,Description,Image,Price,Quantity)
                     VALUES (:isbn,:title,:author,:desc,:img,:price,:qty)";
             $stmt = $db->prepare($sql);
@@ -32,6 +42,7 @@ try{
             $db = null;
             exit();
         }
+    }
     }
     $db = null; 
     }
