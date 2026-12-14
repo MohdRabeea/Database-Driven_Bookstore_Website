@@ -25,94 +25,22 @@ require("CheckUserLoggedIn.php");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout</title>
-    <style>
-        body{
-            margin-top:90px;
-        }
-        .container {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 70vh;
-        font-size: 1.2rem;
-        }
-        header{
-            margin:0;
-            display:flex;
-            flex-direction:row;
-            justify-content:space-around;
-            background-color:rgb(85, 151, 237);
-            position: fixed;
-            top: 0;
-            width: 100%;
-            }
-            a {
-                text-decoration:none;
-                color:white;
-                font-size:20px;
-            }
-            a:hover{
-                background-color:rgb(38, 84, 143);
-            }
-            
-            form {
-            background-color: rgb(255, 228, 196);
-            border: 4px outset black;
-            padding: 30px 40px;
-            border-radius: 10px;
-            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
-            }
-
-            h2 {
-            font-family: "Comic Sans MS", cursive, sans-serif;
-            background-color: rgb(85, 151, 237);
-            color: white;
-            padding: 10px;
-            text-align: center;
-            margin-bottom: 20px;
-            border-radius: 6px;
-            }
-
-            label {
-            display: block;
-            margin-bottom: 5px;
-            }
-
-            input[type="text"],
-            input[type="password"] {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 20px;
-            font-size: 1rem;
-            }
-
-            #placeOrder {
-            background-color: yellow;
-            padding: 12px 30px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            border: none;
-            border-radius: 5px;
-            width: 100%;
-            }
-
-            #placeOrder:hover {
-            background-color: gold;
-            }
-    </style>
+    <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
-    <header>
-        <a href="Home.php">Home</a>
-        <a href="ViewCart.php">View Cart</a>
-        <a href="UserLogout.php">Logout</a>
+    <header class="site-header">
+        <span class="brand">Bookstore</span>
+        <nav>
+          <a class="nav-link" href="Home.php">Home</a>
+          <a class="nav-link" href="ViewCart.php">View Cart</a>
+          <a class="nav-link" href="UserLogout.php">Logout</a>
+        </nav>
      </header>
-    <div class="container">
-    <form method="post" action="PlaceOrder.php">
-      <h2>Checkout</h2>
+    <div class="center-hero">
+    <form method="post" action="PlaceOrder.php" class="card auth-card">
+      <h2 class="card-title">Checkout</h2>
       <p>Ordering:</p>
-      <?php 
+      <?php
       foreach($ISBNs as $index => $ISBN){
         $sql = "SELECT * FROM books WHERE ISBN = '$ISBN'";
         $row = $db->query($sql);

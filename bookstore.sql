@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 17, 2025 at 07:42 PM
+-- Generation Time: Jul 31, 2026 at 01:58 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -140,11 +140,17 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`Username`, `Password`) VALUES
-('Test', '$2y$10$kwRcM7uLoJEH39fRmximp.TtUxZBi3GK1UpejqI3rmdbaVzT0QKpi');
+('Test', '$2y$10$ewG3vroxOnvVPJBeUF0fjuD8KEhS5HHPzQ.2rAwGSysSRoGPOuB4.');
 
 --
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `admins`
+--
+ALTER TABLE `admins`
+  ADD PRIMARY KEY (`Username`);
 
 --
 -- Indexes for table `books`
@@ -165,6 +171,18 @@ ALTER TABLE `orders`
   ADD PRIMARY KEY (`Order_ID`);
 
 --
+-- Indexes for table `pendingusers`
+--
+ALTER TABLE `pendingusers`
+  ADD PRIMARY KEY (`Username`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`Username`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -172,7 +190,7 @@ ALTER TABLE `orders`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `Order_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `Order_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

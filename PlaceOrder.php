@@ -40,9 +40,26 @@ if (isset($_POST['placeOrder'])){
         $db->rollBack();
         die($ex->getMessage());
     }
-    echo "<p style='color:green;text-align:center;font-size:24px'>Order Request Sent to Admin!</p><br>";
-    echo "<p style='text-align:center;font-size:24px'>Thank you for ordering!</p><br>";
-    echo "<p style='text-align:center;font-size:24px'> Return to <a href='Home.php'>Home page</a></p><br>";
-    include("footer.php");
+    ?>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Order Placed</title>
+        <link rel="stylesheet" href="style/style.css">
+    </head>
+    <body>
+        <div class="center-hero">
+            <div class="card auth-card" style="text-align:center;">
+                <p class="alert alert-success">Order Request Sent to Admin!</p>
+                <p>Thank you for ordering!</p>
+                <p class="form-links">Return to <a href="Home.php">Home page</a></p>
+            </div>
+        </div>
+        <?php include("footer.php"); ?>
+    </body>
+    </html>
+<?php
 }
 ?>

@@ -66,109 +66,21 @@ $exist = false;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update book</title>
-    <style> 
-        header{
-            margin:0;
-            display:flex;
-            flex-direction:row;
-            justify-content:space-around;
-            background-color:rgb(244, 92, 92);
-            position: fixed;
-            top: 0;
-            width: 100%;
-        }
-        a {
-        text-decoration:none;
-        color:white;
-        font-size:20px;
-        }
-        a:hover{
-        background-color:rgb(147, 30, 30);
-        }
-        body {
-        margin-top: 30px;
-        background-color: #fdfdfd;
-        font-family: Arial, sans-serif;
-        }
-
-        .container {
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        margin-top: 50px;
-        }
-
-        form {
-        background-color: rgb(255, 228, 196);
-        border: 4px outset black;
-        padding: 30px 40px;
-        border-radius: 10px;
-        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
-        width: 400px;
-        }
-
-        h2 {
-        font-family: "Comic Sans MS", cursive, sans-serif;
-        font-weight:bold;
-        background-color: rgb(244, 92, 92);
-        color: white;
-        padding: 10px;
-        text-align: center;
-        margin-bottom: 20px;
-        border-radius: 6px;
-        }
-
-        label {
-        display: block;
-        margin-bottom: 6px;
-        font-weight: bold;
-        }
-
-        input[type="text"],
-        input[type="password"],
-        input[type="number"],
-        textarea {
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 16px;
-        font-size: 1rem;
-        border: 1px solid #ccc;
-        border-radius: 4px;
-        box-sizing: border-box;
-        }
-
-        textarea {
-        resize: vertical;
-        min-height: 80px;
-        }
-
-        #update {
-        background-color: yellow;
-        padding: 12px 30px;
-        font-size: 1.1rem;
-        font-weight: bold;
-        cursor: pointer;
-        border: none;
-        border-radius: 5px;
-        width: 100%;
-        margin-top: 10px;
-        }
-
-        #update:hover {
-        background-color: gold;
-        }
-    </style>
+    <link rel="stylesheet" href="style/style.css">
 </head>
-<body>
-    <header>
-        <a href="AdminDashboard.php">Dashboard</a>
-        <a href="">Add a Book</a>
-        <a href="AdminLogOut.php">Logout</a>
+<body class="theme-admin">
+    <header class="site-header">
+        <span class="brand">Bookstore Admin</span>
+        <nav>
+          <a class="nav-link" href="AdminDashboard.php">Dashboard</a>
+          <a class="nav-link" href="AdminAddBook.php">Add a Book</a>
+          <a class="nav-link" href="AdminLogOut.php">Logout</a>
+        </nav>
      </header>
-    <div class="container">    
-    <form method="post">
-        <h2>Update Book Details</h2>
-        <p style="font-size:18px">Update book: <?php echo $Title?></p>
+    <div class="center-hero">
+    <form method="post" class="card auth-card">
+        <h2 class="card-title">Update Book Details</h2>
+        <p>Update book: <?php echo $Title?></p>
         <label for="image">Image (path): </label>
         <input type="text" name="New_image" id="image" value="<?php echo $Image?>" required>
         <label for="isbn">ISBN: </label>
@@ -187,7 +99,8 @@ $exist = false;
     </form>
     </div>
         <?php
-        echo"<p style='color:red;text-align:center;font-size:18px;'>$msg</p>";
+        if ($msg != "")
+            echo "<p class='alert alert-error'>$msg</p>";
     include("footer.php");
 ?>
 </body>
